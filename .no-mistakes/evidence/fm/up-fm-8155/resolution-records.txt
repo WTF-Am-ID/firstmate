@@ -1,0 +1,7 @@
+Firstmate CLI records from disposable fixture homes on e9283ac3.
+Assertions and suite exits are in focused-test-rerun.txt.
+
+Legacy parent status after direct and shared replays
+resolved [key=captain-hold-legacy-direct-1] [at=1796062118]: captain hold legacy-direct: answered
+resolved [key=captain-hold-legacy-shared-1] [at=1796062123]: captain hold legacy-shared: answered
+

@@ -1,0 +1,56 @@
+Retained excerpts from the completed Linux box run for issue #8155.
+The tests drove Firstmate commands in disposable homes with synthetic inputs
+and stubbed delivery and forge boundaries. The box run predates this Test turn.
+Its guest was deleted after execution.
+Original console SHA-256: a83ff5b2cb3fea2a747a8ee76c5708cf7a007923e104ac1f51781a7a3701e62f
+
+=== guest PRETTY_NAME="Ubuntu 24.04.5 LTS"
+=== PROOF_EXIT 0
+SOURCE_ARCHIVE_COMMIT=e9283ac3cdb55b2c5c451515ab35d64a4387f655
+PROOF_USER=ubuntu UID=1000
+TASKS_AXI_VERSION=0.2.6
+SOURCE_TREE=3531e41a15448e45441652d31f2d973256e40db6
+DOC_EXIT=0
+FM_TEST_BEGIN 2026-11-30T16:32:13Z tests/fm-captain-hold-lifecycle.test.sh family=pure-contract-unit expected_gate_skip=none
+ok - interrupted retries preserve their call and non-ASCII parent sources stay complete
+ok - direct, shared, and reconciliation records preserve their distinct source
+ok - answer intake and resolution records stay unchanged without the dedicated opt-in
+ok - option answers keep their displayed words and expose one selected-answer line
+ok - direct and shared legacy replays retain their source-free parent events
+ok - reconcile closes a moot call with evidence and keeps an active one open with a note
+ok - legacy identities, metadata, bindings, and the shim keep working
+ok - skipped on markdown-only tasks-axi: verify against a beads-migrated hold
+ok - skipped on markdown-only tasks-axi: verify against a prefix-migrated hold
+ok - skipped on markdown-only tasks-axi: prefer a marker-noted row over a prefix namesake
+ok - skipped on markdown-only tasks-axi: complete against a beads-migrated hold
+ok - skipped on markdown-only tasks-axi: verify an unresolvable beads legacy id
+ok - skipped on markdown-only tasks-axi: verify a derived pre-collapse key
+ok - skipped on markdown-only tasks-axi: captain-hold create under due.required without types.custom
+FM_TEST_END 2026-11-30T16:37:28Z tests/fm-captain-hold-lifecycle.test.sh exit=0 duration_ms=314968 gate_skip=false
+FM_TEST_BEGIN 2026-11-30T16:37:28Z tests/fm-captain-hold-teardown.test.sh family=pure-contract-unit expected_gate_skip=none
+ok - cleanup leaves a captain-held work item open with its deliverable, and only an answer closes it
+ok - an answered captain call archived by Done retention still satisfies the completion gate
+FM_TEST_END 2026-11-30T16:43:33Z tests/fm-captain-hold-teardown.test.sh exit=0 duration_ms=365072 gate_skip=false
+FM_TEST_BEGIN 2026-11-30T16:43:33Z tests/fm-send-resolve-key.test.sh family=backend-dispatch expected_gate_skip=none
+ok - ordinary sends preserve source-like message text
+ok - ordinary and reserved closes retain provenance at the excerpt boundary
+ok - resolution refuses missing source before delivery or closure
+ok - user source requires the answering message UTC time before delivery
+ok - user, supervisor, and mechanical sources survive capped status closes
+ok - fm-send --resolve-key: the key an OPEN DECISIONS entry shows closes that entry
+ok - fm-send --resolve-key: a key that is not open refuses loudly before anything is sent
+ok - fm-send --resolve-key: the close happens at enqueue, surviving a failed doorbell
+ok - fm-send --resolve-key: a failed enqueue never closes the decision
+ok - fm-send --resolve-key: one answer closes each named key and only those
+ok - fm-send --resolve-key: a failed remote transport never closes the decision
+ok - fm-send --resolve-key: a reserved pending-reply key actually closes through the operator path
+ok - fm-send --resolve-key: an unrelated writer cannot close or hijack a reserved key, and the operator close still can
+ok - fm-send --resolve-key: a reserved key this send cannot close refuses loudly before anything is sent
+ok - fm-send --resolve-key: an overlong decision key refuses before sending
+FM_TEST_END 2026-11-30T16:45:05Z tests/fm-send-resolve-key.test.sh exit=0 duration_ms=91332 gate_skip=false
+FM_TEST_BEGIN 2026-11-30T16:45:05Z tests/fm-contributions.test.sh family=snapshot-bearings expected_gate_skip=optional-binary
+ok - errored evidence, a different PR, and a changed question cannot settle a hold
+ok - forge events settle only declared questions and preserve unfinished work
+ok - disabled, unmatched, and superseded policies cannot settle a hold
+FM_TEST_END 2026-11-30T16:48:58Z tests/fm-contributions.test.sh exit=0 duration_ms=233583 gate_skip=false
+FOCUSED_EXIT=0

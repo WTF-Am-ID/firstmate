@@ -1,0 +1,31 @@
+Persisted Firstmate backlog excerpts from the lifecycle suite on e9283ac3.
+
+  Source kind: user
+  Source reference: message:second
+  Source message UTC: 2026-11-05T12:01:00Z
+  Captain decision:
+  Source kind: user
+  Source reference: message:first
+  Source message UTC: 2026-11-05T12:00:00Z
+  Captain decision:
+- [x] source-reconcile - Reconcile source (repo: firstmate) (kind: captain) (done 2026-11-30) (hold: fm-hold-v1:Y2hvb3Nl) (hold-kind: captain)
+  Source kind: mechanical
+  Source reference: fm-captain-hold reconcile close: sha256:7ef0cccad81ac1072176154afeab6a2f3efffdea074846d5508310674947c1f5
+  Reconciliation evidence:
+- [x] source-batch - Batch source (repo: firstmate) (kind: captain) (done 2026-11-30) (hold: fm-hold-v1:Y2hvb3Nl) (hold-kind: captain)
+  Source kind: supervisor
+  Source reference: supervisor:judgement-4
+  Resolution decision:
+- [x] source-mechanical - Source mechanical (repo: firstmate) (kind: captain) (done 2026-11-30) (hold: fm-hold-v1:Y2hvb3Nl) (hold-kind: captain)
+  Source kind: mechanical
+  Source reference: mechanical:message-or-operation-3
+  Resolution decision:
+- [x] source-supervisor - Source supervisor (repo: firstmate) (kind: captain) (done 2026-11-30) (hold: fm-hold-v1:Y2hvb3Nl) (hold-kind: captain)
+  Source kind: supervisor
+  Source reference: supervisor:message-or-operation-3
+  Resolution decision:
+- [x] source-user - Source user (repo: firstmate) (kind: captain) (done 2026-11-30) (hold: fm-hold-v1:Y2hvb3Nl) (hold-kind: captain)
+  Source kind: user
+  Source reference: user:message-or-operation-3
+  Source message UTC: 2026-11-04T15:23:07Z
+  Captain decision:
