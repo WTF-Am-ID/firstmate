@@ -1,0 +1,155 @@
+Firstmate candidate 72822c2ee6687d4be06db29be02002e400cf5afe
+
+
+Merge refused after wrong, absent, or late-changed destination
+
+ok - wrong, missing, and retargeted destinations cannot reach a forge merge call
+
+Merge gate refusals and forge boundary logs
+
+base-forgejo-absent
+error: expected PR base main, actual base unavailable
+Merge command absent from forge call log
+
+base-forgejo-other
+error: expected PR base main, actual base other
+Merge command absent from forge call log
+
+base-github-absent
+error: expected PR base main, actual base unavailable
+Merge command absent from forge call log
+
+base-github-other
+error: expected PR base main, actual base other
+Merge command absent from forge call log
+
+base-gitlab-absent
+error: expected PR base main, actual base unavailable
+Merge command absent from forge call log
+
+base-gitlab-other
+error: expected PR base main, actual base other
+Merge command absent from forge call log
+
+destination-retarget-after-readiness
+error: expected PR base main, actual base other
+pr=https://github.com/example/repo/pull/56
+Merge command absent from forge call log
+
+Merge, stale heads, and unreadable destination. Valid synthetic Forgejo status generated with jq
+
+Forgejo fixture combined status before merge
+{"state":"success","total_count":1,"statuses":[{"context":"ci-1","status":"success"}]}
+Merge entry point for matching base main
+fm-pr-merge exit=0
+armed: state/task-x1.check.sh
+verified: https://forgejo.example/fixture/fixture-repo/pulls/9 is open and mergeable, with a successful combined status at head cccccccccccccccccccccccccccccccccccccccc
+Tea log
+login list --output json
+login list --output json
+login list --output json
+api --login fm-fixture --repo fixture/fixture-repo /repos/{owner}/{repo}/pulls/9
+login list --output json
+api --login fm-fixture --repo fixture/fixture-repo /repos/{owner}/{repo}/pulls/9
+api --login fm-fixture --repo fixture/fixture-repo /repos/{owner}/{repo}
+api --login fm-fixture --repo fixture/fixture-repo /repos/{owner}/{repo}/pulls/9
+api --login fm-fixture --repo fixture/fixture-repo /repos/{owner}/{repo}/commits/cccccccccccccccccccccccccccccccccccccccc/status?limit=50&page=1
+api --login fm-fixture --repo fixture/fixture-repo /repos/{owner}/{repo}/commits/cccccccccccccccccccccccccccccccccccccccc/status?limit=50&page=2
+login list --output json
+api --login fm-fixture --repo fixture/fixture-repo /repos/{owner}/{repo}/pulls/9
+api --login fm-fixture --repo fixture/fixture-repo -X POST /repos/{owner}/{repo}/pulls/9/merge -f Do=merge -f head_commit_id=cccccccccccccccccccccccccccccccccccccccc
+api --login fm-fixture --repo fixture/fixture-repo /repos/{owner}/{repo}/pulls/9
+ok - fm-pr-merge sends a matching --expected-head to each forge
+ok - fm-pr-merge refuses before any merge write when the live head differs from --expected-head
+ok - fm-pr-merge binds the forge write to the supplied head after that head moves
+
+expected-head-fj-match
+verified: https://forgejo.example/fixture/fixture-repo/pulls/9 is open and mergeable, with a successful combined status at head cccccccccccccccccccccccccccccccccccccccc
+api --login fm-fixture --repo fixture/fixture-repo -X POST /repos/{owner}/{repo}/pulls/9/merge -f Do=merge -f head_commit_id=cccccccccccccccccccccccccccccccccccccccc
+
+expected-head-gh-match
+verified: https://github.com/example/repo/pull/201 is open and mergeable, with every unwaived required check reported and every unwaived check green at head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+pr merge 201 --repo example/repo --match-head-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --squash
+
+expected-head-gh-match-64
+verified: https://github.com/example/repo/pull/202 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+pr merge 202 --repo example/repo --match-head-commit 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef --squash
+
+expected-head-gl-match
+verified: https://gitlab.example/group/subgroup/project/-/merge_requests/7 is open and mergeable, with a successful pipeline at head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+GITLAB_HOST=gitlab.example mr merge 7 -R https://gitlab.example/group/subgroup/project --sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --yes
+
+expected-head-fj-before
+error: refusing to merge https://forgejo.example/fixture/fixture-repo/pulls/9
+  - the live head is "dddddddddddddddddddddddddddddddddddddddd", not the expected head cccccccccccccccccccccccccccccccccccccccc
+
+expected-head-gh-before
+error: refusing to merge https://github.com/example/repo/pull/203
+  - the live head is "dddddddddddddddddddddddddddddddddddddddd", not the expected head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+expected-head-gl-before
+error: refusing to merge https://gitlab.example/group/subgroup/project/-/merge_requests/7
+  - the live head is "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", not the expected head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+expected-head-fj-after
+verified: https://forgejo.example/fixture/fixture-repo/pulls/9 is open and mergeable, with a successful combined status at head cccccccccccccccccccccccccccccccccccccccc
+error: > {"message":"head out of date"}
+error: Forgejo did not confirm https://forgejo.example/fixture/fixture-repo/pulls/9 as merged
+api --login fm-fixture --repo fixture/fixture-repo -X POST /repos/{owner}/{repo}/pulls/9/merge -f Do=merge -f head_commit_id=cccccccccccccccccccccccccccccccccccccccc
+
+expected-head-gh-after
+verified: https://github.com/example/repo/pull/204 is open and mergeable, with every unwaived required check reported and every unwaived check green at head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+error: head out of date
+pr merge 204 --repo example/repo --match-head-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --squash
+
+expected-head-gl-after
+verified: https://gitlab.example/group/subgroup/project/-/merge_requests/7 is open and mergeable, with a successful pipeline at head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+error: head out of date
+GITLAB_HOST=gitlab.example mr merge 7 -R https://gitlab.example/group/subgroup/project --sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --yes
+
+github unreadable destination, merge exit=1
+error: expected PR base main, actual base unavailable
+Merge command absent from forge call log
+
+gitlab unreadable destination, merge exit=1
+error: expected PR base main, actual base unavailable
+Merge command absent from forge call log
+
+forgejo unreadable destination, merge exit=1
+error: expected PR base main, actual base unavailable
+Merge command absent from forge call log
+
+Teardown refuses unproven destination without losing task state
+
+ok - teardown leaves opencode's busy plugin in the returned pool worktree as on main
+ok - teardown requires destination proof for each forge merge and retains the content fallback
+ok - squash-merged PR accepts a local HEAD that is an ancestor of the final PR head
+ok - teardown proves a Forgejo task landed from the merged pull request when the content check is inconclusive
+ok - teardown proves a squash- or train-merged GitLab MR landed from the MR head only with an opt-in flag, and refuses an open one
+ok - merged PR does not allow teardown after a later local commit
+
+Teardown safety refusals
+
+merged-base-forgejo-mismatch
+REFUSED: worktree <fixture-root>/fm-teardown-tests.RMiCgR/merged-base-forgejo-mismatch/wt has work not on any remote and not landed.
+Task metadata retained
+
+merged-base-github-discovered-mismatch
+REFUSED: worktree <fixture-root>/fm-teardown-tests.RMiCgR/merged-base-github-discovered-mismatch/wt has work not on any remote and not landed.
+Task metadata retained
+
+merged-base-github-mismatch
+REFUSED: worktree <fixture-root>/fm-teardown-tests.RMiCgR/merged-base-github-mismatch/wt has work not on any remote and not landed.
+Task metadata retained
+
+merged-base-gitlab-mismatch
+REFUSED: worktree <fixture-root>/fm-teardown-tests.RMiCgR/merged-base-gitlab-mismatch/wt has work not on any remote and not landed.
+Task metadata retained
+
+merged-base-github-unavailable
+REFUSED: worktree <fixture-root>/fm-teardown-tests.RMiCgR/merged-base-github-unavailable/wt has work not on any remote and not landed.
+Task metadata retained
+
+Fixture setup
+The stock local merge suite stopped after its Forgejo status fixture emitted malformed JSON. The targeted retry rendered the same status payload with jq.
+PreToolUse refused a separate nested Bash quoting diagnostic with “Indirect command execution not allowed.” The refused command was left stopped.

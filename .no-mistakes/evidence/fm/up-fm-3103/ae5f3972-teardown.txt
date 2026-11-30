@@ -1,0 +1,28 @@
+Firstmate ae5f39720c6ada4a05b4936ef855e600565fc293
+Local product commands with synthetic forge and task inputs.
+Probe exit=0
+
+github:mismatch exit=1, recorded task and worktree retained
+REFUSED: worktree /private<fixture-root>/merged-base-github-mismatch/wt has work not on any remote and not landed.
+
+github-discovered:mismatch exit=1, recorded task and worktree retained
+REFUSED: worktree /private<fixture-root>/merged-base-github-discovered-mismatch/wt has work not on any remote and not landed.
+
+forgejo:mismatch exit=1, recorded task and worktree retained
+REFUSED: worktree /private<fixture-root>/merged-base-forgejo-mismatch/wt has work not on any remote and not landed.
+
+gitlab:mismatch exit=1, recorded task and worktree retained
+REFUSED: worktree /private<fixture-root>/merged-base-gitlab-mismatch/wt has work not on any remote and not landed.
+
+github:unavailable exit=1, recorded task and worktree retained
+REFUSED: worktree /private<fixture-root>/merged-base-github-unavailable/wt has work not on any remote and not landed.
+
+github:legacy exit=1, recorded task and worktree retained
+REFUSED: worktree /private<fixture-root>/merged-base-github-legacy/wt has work not on any remote and not landed.
+
+Independent content proof on origin/main
+/private<fixture-root>/merged-base-github-legacy/project: synced 9c7eb85..f1511d0
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree /private<fixture-root>/merged-base-github-legacy/wt)
+Backlog: task-x1 just finished (this home keeps no markdown backlog at /private<fixture-root>/merged-base-github-legacy/data/backlog.md). Update /private<fixture-root>/merged-base-github-legacy/data/backlog.md - move task-x1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+ok - teardown requires destination proof for each forge merge and retains the content fallback
+ok - squash-merged task whose local branch followed the pipeline rebase is torn down

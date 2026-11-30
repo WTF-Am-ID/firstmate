@@ -1,0 +1,75 @@
+Merge
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local Firstmate commands exercised with the fm-pr-merge synthetic fixtures.
+
+github base=other. Exit 1.
+error: expected PR base main, actual base other
+
+github base=absent. Exit 1.
+error: expected PR base main, actual base unavailable
+
+gitlab base=other. Exit 1.
+error: expected PR base main, actual base other
+
+gitlab base=absent. Exit 1.
+error: expected PR base main, actual base unavailable
+
+forgejo base=other. Exit 1.
+error: expected PR base main, actual base other
+
+forgejo base=absent. Exit 1.
+error: expected PR base main, actual base unavailable
+
+Retarget after registration. Exit 1.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+verified: https://github.com/example/repo/pull/56 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 2121212121212121212121212121212121212121
+error: expected PR base main, actual base other
+ok - wrong, missing, and retargeted destinations cannot reach a forge merge call
+
+GitHub synthetic merge write.
+pr merge 201 --repo example/repo --match-head-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --squash
+
+GitLab synthetic merge write.
+GITLAB_HOST=gitlab.example mr merge 7 -R https://gitlab.example/group/subgroup/project --sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --yes
+
+Forgejo synthetic merge write.
+api --login fm-fixture --repo fixture/fixture-repo -X POST /repos/{owner}/{repo}/pulls/9/merge -f Do=merge -f head_commit_id=cccccccccccccccccccccccccccccccccccccccc
+ok - fm-pr-merge sends a matching --expected-head to each forge
+ok - fm-pr-merge refuses before any merge write when the live head differs from --expected-head
+ok - fm-pr-merge binds the forge write to the supplied head after that head moves
+
+Teardown
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local Firstmate commands exercised with the fm-teardown synthetic fixtures.
+
+github:mismatch exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.SGG2me/merged-base-github-mismatch/wt has work not on any remote and not landed.
+
+github-discovered:mismatch exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.SGG2me/merged-base-github-discovered-mismatch/wt has work not on any remote and not landed.
+
+forgejo:mismatch exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.SGG2me/merged-base-forgejo-mismatch/wt has work not on any remote and not landed.
+
+gitlab:mismatch exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.SGG2me/merged-base-gitlab-mismatch/wt has work not on any remote and not landed.
+
+github:unavailable exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.SGG2me/merged-base-github-unavailable/wt has work not on any remote and not landed.
+
+github:legacy exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.SGG2me/merged-base-github-legacy/wt has work not on any remote and not landed.
+
+After the expected branch independently contains the content.
+<fixture-root>/fm-teardown-tests.SGG2me/merged-base-github-legacy/project: synced abc35ce..3ff90c8
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree <fixture-root>/fm-teardown-tests.SGG2me/merged-base-github-legacy/wt)
+Backlog: task-x1 just finished (this home keeps no markdown backlog at <fixture-root>/fm-teardown-tests.SGG2me/merged-base-github-legacy/data/backlog.md). Update <fixture-root>/fm-teardown-tests.SGG2me/merged-base-github-legacy/data/backlog.md - move task-x1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+ok - teardown requires destination proof for each forge merge and retains the content fallback

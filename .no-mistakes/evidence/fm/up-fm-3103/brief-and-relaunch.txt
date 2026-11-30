@@ -1,0 +1,52 @@
+Firstmate candidate 72822c2ee6687d4be06db29be02002e400cf5afe
+
+
+Spawn and persisted launch briefs with local Git fixture remotes
+
+# observed spawn: spawned pool-current-base-r1 harness=codex kind=ship mode=no-mistakes yolo=off window=firstmate:fm-pool-current-base-r1 worktree=<fixture-root>/fm-spawn-pool-base-freshen.fHavY8/current-base/pool
+# observed base: HEAD=097273c4884cf8f4ece5889abe6cfd6e7aad9fce origin/main=097273c4884cf8f4ece5889abe6cfd6e7aad9fce advanced-main=must survive a newly spawned branch
+ok - a stale pooled worktree refreshes to current origin/main before a crew branch is created
+ok - a stale pooled worktree resolves and refreshes a non-main default branch
+ok - spawn pins the publication remote default when the fork uses another branch
+ok - --base-branch picks the copy's starting point and is recorded; a missing or local-only base refuses
+ok - a spawn refuses when --base-branch and the brief's Base branch lines disagree
+
+Emitted destination metadata and launch briefs
+
+current-base
+expected_base=main
+expected_base=main
+Expected PR base: main
+Expected PR base: main
+
+base-upstream
+expected_base=main
+Expected PR base: main
+
+base-publishing
+expected_base=integration
+Expected PR base: integration
+
+named-base-ship
+expected_base=feature/hub
+Expected PR base: feature/hub
+
+Relaunch and refused corrupt metadata with an isolated terminal transport
+
+ok - relaunch preserves and refuses conflicting, duplicate, and empty expected destinations
+ok - fm-control relaunch: a same-harness relaunch replaces the agent in the same endpoint and worktree
+ok - fm-control relaunch: a recorded PR stays valid to the armed merge poll
+
+Relaunched task metadata and worker brief
+expected_base=main
+Expected PR base: main
+
+Relaunch refusal
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+
+Promotion destination from existing fixture cases
+
+ok - a canonical PR requires destination metadata even when its head is published
+ok - every gated publishing note requires destination proof despite a published head
+ok - promotion keeps a scout's recorded base branch and refuses local-only for it
+ok - default-base promotion emits a PR destination only for publishing modes

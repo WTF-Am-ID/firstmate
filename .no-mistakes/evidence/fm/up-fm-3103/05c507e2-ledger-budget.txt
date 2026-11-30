@@ -1,0 +1,99 @@
+GNU timeout, direct
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local bin/fm-inactive-reconcile.sh scan, Codex task records, synthetic forge CLI. Invocation: direct.
+
+Due cadence with stalled forge. Exit 0.
+4.259s monotonic
+Stdout: <>
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076095]: inactive terminal child=0-dead fingerprint=d8ba75160bba3f5c024e802c91dc13d1
+Reported=1 pending=0
+Stalled forge PID 30926 after return: absent
+
+Ledger-only poll with two-second budget and one-second allowance. Exit 0.
+2.460s monotonic
+Stdout: <>
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076095]: inactive terminal child=0-dead fingerprint=d8ba75160bba3f5c024e802c91dc13d1
+Reported=1 pending=0
+Stalled forge PID 39850 after return: absent
+Child lock after timeout: absent
+
+First poll after both stalls clear. Exit 0.
+2.273s monotonic
+Stdout: <>
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/3 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076095]: inactive terminal child=0-dead fingerprint=d8ba75160bba3f5c024e802c91dc13d1
+done [key=child-outcome-z-ready-done-1ac3ecf5] [at=1796076100]: child z-ready done: PR https://github.com/owner/repo/pull/3 checks green pr=https://github.com/owner/repo/pull/3 mode=no-mistakes yolo=off
+Reported=2 pending=0
+
+GNU timeout, watcher-style stdout capture
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local bin/fm-inactive-reconcile.sh scan, Codex task records, synthetic forge CLI. Invocation: captured.
+
+Due cadence with stalled forge. Exit 0.
+4.241s monotonic
+Stdout: <>
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076110]: inactive terminal child=0-dead fingerprint=75ba9eb6e1046ee69743350ce8513fda
+Reported=1 pending=0
+Stalled forge PID 61492 after return: absent
+
+Ledger-only poll with two-second budget and one-second allowance. Exit 0.
+2.481s monotonic
+Stdout: <>
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076110]: inactive terminal child=0-dead fingerprint=75ba9eb6e1046ee69743350ce8513fda
+Reported=1 pending=0
+Stalled forge PID 69710 after return: absent
+Child lock after timeout: absent
+
+First poll after both stalls clear. Exit 0.
+2.372s monotonic
+Stdout: <>
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/3 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076110]: inactive terminal child=0-dead fingerprint=75ba9eb6e1046ee69743350ce8513fda
+done [key=child-outcome-z-ready-done-7a87a900] [at=1796076116]: child z-ready done: PR https://github.com/owner/repo/pull/3 checks green pr=https://github.com/owner/repo/pull/3 mode=no-mistakes yolo=off
+Reported=2 pending=0
+
+Bash timeout fallback, watcher-style stdout capture
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local bin/fm-inactive-reconcile.sh scan, Codex task records, synthetic forge CLI. Invocation: captured.
+
+Due cadence with stalled forge. Exit 0.
+4.080s monotonic
+Stdout: <>
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076134]: inactive terminal child=0-dead fingerprint=d34f9b2b50d9cd84bb21222a7b100bb0
+Reported=1 pending=0
+Stalled forge PID 9280 after return: absent
+
+Ledger-only poll with two-second budget and one-second allowance. Exit 0.
+2.581s monotonic
+Stdout: <>
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076134]: inactive terminal child=0-dead fingerprint=d34f9b2b50d9cd84bb21222a7b100bb0
+Reported=1 pending=0
+Stalled forge PID 18178 after return: absent
+Child lock after timeout: absent
+
+First poll after both stalls clear. Exit 0.
+2.452s monotonic
+Stdout: <>
+Terminated: 15
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/3 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796076134]: inactive terminal child=0-dead fingerprint=d34f9b2b50d9cd84bb21222a7b100bb0
+done [key=child-outcome-z-ready-done-3f0fccac] [at=1796076140]: child z-ready done: PR https://github.com/owner/repo/pull/3 checks green pr=https://github.com/owner/repo/pull/3 mode=no-mistakes yolo=off
+Reported=2 pending=0

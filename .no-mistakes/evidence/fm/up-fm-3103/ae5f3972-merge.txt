@@ -1,0 +1,40 @@
+Firstmate ae5f39720c6ada4a05b4936ef855e600565fc293
+Local product commands with synthetic forge and task inputs.
+Probe exit=0
+Forgejo fixture supplied valid JSON via jq for stock macOS Bash.
+
+github destination=other exit=1
+error: expected PR base main, actual base other
+
+github destination=absent exit=1
+error: expected PR base main, actual base unavailable
+
+gitlab destination=other exit=1
+error: expected PR base main, actual base other
+
+gitlab destination=absent exit=1
+error: expected PR base main, actual base unavailable
+
+forgejo destination=other exit=1
+error: expected PR base main, actual base other
+
+forgejo destination=absent exit=1
+error: expected PR base main, actual base unavailable
+
+Retarget after registration exit=1
+error: expected PR base main, actual base other
+ok - wrong, missing, and retargeted destinations cannot reach a forge merge call
+
+Merge commands received by synthetic forge endpoints
+pr merge 201 --repo example/repo --match-head-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --squash
+GITLAB_HOST=gitlab.example mr merge 7 -R https://gitlab.example/group/subgroup/project --sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --yes
+api --login fm-fixture --repo fixture/fixture-repo -X POST /repos/{owner}/{repo}/pulls/9/merge -f Do=merge -f head_commit_id=cccccccccccccccccccccccccccccccccccccccc
+ok - fm-pr-merge sends a matching --expected-head to each forge
+
+Moved-head refusals from fm-pr-merge.sh
+  - the live head is "dddddddddddddddddddddddddddddddddddddddd", not the expected head cccccccccccccccccccccccccccccccccccccccc
+  - the live head is "dddddddddddddddddddddddddddddddddddddddd", not the expected head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  - the live head is "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", not the expected head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ok - fm-pr-merge refuses before any merge write when the live head differs from --expected-head
+ok - fm-pr-merge binds the forge write to the supplied head after that head moves
+ok - fm-pr-merge refuses an unreadable GitLab merge request state rather than merging blind

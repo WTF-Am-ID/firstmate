@@ -1,0 +1,20 @@
+Firstmate ae5f39720c6ada4a05b4936ef855e600565fc293
+Local product commands with synthetic forge and task inputs.
+Probe exit=0
+drift exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+duplicate exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+empty exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+ok - relaunch preserves and refuses conflicting, duplicate, and empty expected destinations
+
+Relaunch exit=0
+warning: /private<fixture-root>/keeps-pr-31747/home/data/rl44/launch-brief.md records no ship branch; defaulting to legacy branch fm/rl44
+warning: /private<fixture-root>/keeps-pr-31747/home/data/rl44/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+relaunched rl44 harness=codex from=codex model=default effort=default backend=tmux endpoint=fmses:fm-rl44 worktree=/private<fixture-root>/keeps-pr-31747/wt
+harness=codex
+expected_base=main
+pr=https://github.com/example/repo/pull/7
+Armed poll emitted <merged>
+ok - fm-control relaunch: a recorded PR stays valid to the armed merge poll

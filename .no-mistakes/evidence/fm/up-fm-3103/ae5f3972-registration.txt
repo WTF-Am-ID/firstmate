@@ -1,0 +1,89 @@
+Firstmate ae5f39720c6ada4a05b4936ef855e600565fc293
+Local product commands with synthetic forge and task inputs.
+Probe exit=0
+
+github matching registration exit=0 poll=yes
+armed: state/task-a.check.sh
+github
+https://github.com/o/r/pull/1
+github.com
+o/r
+1
+
+github mismatch registration exit=1 poll=no
+error: expected PR base main, actual base release
+
+github absent registration exit=1 poll=no
+error: expected PR base main, actual base unavailable
+
+github unreadable registration exit=1 poll=no
+error: expected PR base main, actual base unavailable
+
+github legacy registration exit=1 poll=no
+error: expected PR base is unavailable or inconsistent in task metadata. The supervising firstmate must recover the originally authorized destination from task-owned launch/brief evidence, never from the current PR or current default branch. Source bin/fm-wake-lib.sh and use fm_meta_lock_path with fm_lock_acquire_wait to hold the task metadata lock while recording exactly one valid expected_base=<branch> in state/<id>.meta, keeping any existing base_branch consistent. Release the lock with fm_lock_release, then rerun bin/fm-pr-check.sh <id> <PR-URL>.
+
+gitlab matching registration exit=0 poll=yes
+armed: state/task-a.check.sh
+gitlab
+https://gitlab.example/group/subgroup/project/-/merge_requests/7
+gitlab.example
+group/subgroup/project
+7
+
+gitlab mismatch registration exit=1 poll=no
+error: expected PR base main, actual base release
+
+gitlab absent registration exit=1 poll=no
+error: expected PR base main, actual base unavailable
+
+gitlab unreadable registration exit=1 poll=no
+error: expected PR base main, actual base unavailable
+
+gitlab legacy registration exit=1 poll=no
+error: expected PR base is unavailable or inconsistent in task metadata. The supervising firstmate must recover the originally authorized destination from task-owned launch/brief evidence, never from the current PR or current default branch. Source bin/fm-wake-lib.sh and use fm_meta_lock_path with fm_lock_acquire_wait to hold the task metadata lock while recording exactly one valid expected_base=<branch> in state/<id>.meta, keeping any existing base_branch consistent. Release the lock with fm_lock_release, then rerun bin/fm-pr-check.sh <id> <PR-URL>.
+
+gerrit matching registration exit=0 poll=yes
+armed: state/task-a.check.sh
+gerrit
+https://gerrit.example/c/group/apps/console/+/4201
+gerrit.example
+group/apps/console
+4201
+
+gerrit mismatch registration exit=1 poll=no
+error: expected PR base main, actual base release
+
+gerrit absent registration exit=1 poll=no
+error: expected PR base main, actual base unavailable
+
+gerrit unreadable registration exit=1 poll=no
+error: expected PR base main, actual base unavailable
+
+gerrit legacy registration exit=1 poll=no
+error: expected PR base is unavailable or inconsistent in task metadata. The supervising firstmate must recover the originally authorized destination from task-owned launch/brief evidence, never from the current PR or current default branch. Source bin/fm-wake-lib.sh and use fm_meta_lock_path with fm_lock_acquire_wait to hold the task metadata lock while recording exactly one valid expected_base=<branch> in state/<id>.meta, keeping any existing base_branch consistent. Release the lock with fm_lock_release, then rerun bin/fm-pr-check.sh <id> <PR-URL>.
+Armed GitHub poll with actual base other emitted <task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.>
+Armed GitHub poll with actual base absent emitted <>
+
+Restarted watcher wake row
+1796073806	1	check	/private<fixture-root>/destination-retarget/home/state/task-a.check.sh	check: /private<fixture-root>/destination-retarget/home/state/task-a.check.sh: task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.
+Second watcher cycle, after acknowledgement
+check: /private<fixture-root>/destination-retarget/home/state/z-stop.check.sh: stop-cycle
+After restoring main, poll output: merged
+ok - destination proof fails closed through readiness, polling, restart, and legacy task records
+ok - legacy polls wake once without merge proof and reset their notice on re-arm
+ok - a later missing or retargeted baseline destination refuses registration while matching unknown checks still arm
+Forgejo poll with matching base emitted <merged>
+Armed Forgejo poll with actual base other emitted <task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.>
+Armed Forgejo poll with actual base absent emitted <>
+ok - Forgejo poll reads one pull request by number through tea api and wakes only on merged true
+Gerrit poll with matching base emitted <merged>
+Armed Gerrit poll with actual base other emitted <task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.>
+Armed Gerrit poll with actual base absent emitted <>
+ok - the Gerrit watch wakes only on an explicit merged status and never on submittability
+ok - Gerrit arming records no patch set revision and the merge path refuses to submit
+GitLab poll with matching base emitted <merged>
+Armed GitLab poll with actual base other emitted <task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.>
+Armed GitLab poll with actual base absent emitted <>
+Armed GitLab train recheck poll with actual base other emitted <task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.>
+Armed GitLab train recheck poll with actual base absent emitted <>
+ok - GitLab merge requests are followed on any instance and never wake falsely

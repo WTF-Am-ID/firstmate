@@ -1,0 +1,72 @@
+Firstmate runtime revision 016f45add10bed392b2f8718aad59c49b77bd265
+Fixture temp paths are shown as <fixture-root>.
+
+Merge entry point with synthetic forge responses
+Disposable Forgejo status fixture generated valid JSON with jq after stock macOS Bash mangled the suite helper output.
+Probe exit 0
+
+github exit=1
+error: expected PR base main, actual base other
+
+github exit=1
+error: expected PR base main, actual base unavailable
+
+gitlab exit=1
+error: expected PR base main, actual base other
+
+gitlab exit=1
+error: expected PR base main, actual base unavailable
+
+forgejo exit=1
+error: expected PR base main, actual base other
+
+forgejo exit=1
+error: expected PR base main, actual base unavailable
+
+Retarget after registration exit=1
+error: expected PR base main, actual base other
+ok - wrong, missing, and retargeted destinations cannot reach a forge merge call
+ok - fm-pr-merge sends a matching --expected-head to each forge
+ok - fm-pr-merge refuses before any merge write when the live head differs from --expected-head
+ok - fm-pr-merge binds the forge write to the supplied head after that head moves
+ok - fm-pr-merge refuses an unreadable GitLab merge request state rather than merging blind
+
+Forge command logs for matching heads
+pr merge 201 --repo example/repo --match-head-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --squash
+GITLAB_HOST=gitlab.example mr merge 7 -R https://gitlab.example/group/subgroup/project --sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --yes
+api --login fm-fixture --repo fixture/fixture-repo -X POST /repos/{owner}/{repo}/pulls/9/merge -f Do=merge -f head_commit_id=cccccccccccccccccccccccccccccccccccccccc
+
+Heads moved before merge
+  - the live head is "dddddddddddddddddddddddddddddddddddddddd", not the expected head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  - the live head is "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", not the expected head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  - the live head is "dddddddddddddddddddddddddddddddddddddddd", not the expected head cccccccccccccccccccccccccccccccccccccccc
+
+Teardown entry point with disposable Git worktrees
+Probe exit 0
+
+github:mismatch exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-github-mismatch/wt has work not on any remote and not landed.
+
+github-discovered:mismatch exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-github-discovered-mismatch/wt has work not on any remote and not landed.
+
+forgejo:mismatch exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-forgejo-mismatch/wt has work not on any remote and not landed.
+
+gitlab:mismatch exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-gitlab-mismatch/wt has work not on any remote and not landed.
+
+github:unavailable exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-github-unavailable/wt has work not on any remote and not landed.
+
+github:legacy exit=1
+REFUSED: worktree <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-github-legacy/wt has work not on any remote and not landed.
+
+Independent content fallback
+<fixture-root>/fm-teardown-tests.UEhkHE/merged-base-github-legacy/project: synced 0147821..751da71
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-github-legacy/wt)
+Backlog: task-x1 just finished (this home keeps no markdown backlog at <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-github-legacy/data/backlog.md). Update <fixture-root>/fm-teardown-tests.UEhkHE/merged-base-github-legacy/data/backlog.md - move task-x1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+ok - teardown requires destination proof for each forge merge and retains the content fallback
+ok - squash-merged PR accepts a local HEAD that is an ancestor of the final PR head
+ok - teardown proves a Forgejo task landed from the merged pull request when the content check is inconclusive
+ok - teardown proves a squash- or train-merged GitLab MR landed from the MR head only with an opt-in flag, and refuses an open one

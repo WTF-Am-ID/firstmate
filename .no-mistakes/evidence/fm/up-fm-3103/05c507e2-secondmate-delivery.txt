@@ -1,0 +1,43 @@
+Parent delivery
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local Firstmate commands exercised with the fm-inactive-reconcile synthetic fixtures.
+
+scan with status PR 2 on main and recorded PR 1 on release.
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+No parent outcome delivered.
+Pending=0 reported=0
+
+scan after recorded PR 1 returns to main.
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+done [key=child-outcome-child-done-d9516f60] [at=1796076279]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Pending=0 reported=1
+
+report with status PR 2 on main and recorded PR 1 on release.
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+No parent outcome delivered.
+Pending=0 reported=0
+
+report after recorded PR 1 returns to main.
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+done [key=child-outcome-child-done-ba48c0f4] [at=1796076281]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Pending=0 reported=1
+ok - scan and report require the destination of the PR attached to the parent outcome
+actionable: child outcome needs parent report: child=child state=done (missing or unreadable parent binding .fm-secondmate-parent)
+
+Pending retry with saved PR 1 on release, no worktree, and current metadata naming PR 3.
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+No parent outcome delivered.
+Pending=1 reported=0
+
+Pending retry after the saved PR returns to main.
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+done [key=child-outcome-child-done-45c0be59] [at=1796076287]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Pending=0 reported=1
+ok - report rechecks the saved PR and can deliver it after the worktree was removed

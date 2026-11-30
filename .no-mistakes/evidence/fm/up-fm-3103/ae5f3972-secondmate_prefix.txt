@@ -1,0 +1,5 @@
+Firstmate 72822c2e (pre-fix comparison)
+Local product commands with synthetic forge and task inputs.
+Probe exit=1
+not ok - scan published a wrong-base PR: done [key=child-outcome-child-done-158eef54] [at=1796073754]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+not ok - report published a wrong-base PR: done [key=child-outcome-child-done-31aaaa35] [at=1796073756]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off

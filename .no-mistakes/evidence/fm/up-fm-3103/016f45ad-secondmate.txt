@@ -1,0 +1,61 @@
+Firstmate runtime revision 016f45add10bed392b2f8718aad59c49b77bd265
+Fixture temp paths are shown as <fixture-root>.
+
+Secondmate scan and report with a local parent binding and synthetic forge responses
+Probe exit 0
+
+all inactive reconciliation tests passed
+
+scan with PR 1 on release and PR 2 on main
+exit=0
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+Parent status has no delivered outcome.
+Pending receipts=0. Reported receipts=0.
+
+scan after restoring PR 1 to main
+exit=0
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+done [key=child-outcome-child-done-092f81fd] [at=1796071116]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Pending receipts=0. Reported receipts=1.
+
+report with PR 1 on release and PR 2 on main
+exit=0
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+Parent status has no delivered outcome.
+Pending receipts=0. Reported receipts=0.
+
+report after restoring PR 1 to main
+exit=0
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+done [key=child-outcome-child-done-1fa59d3a] [at=1796071119]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Pending receipts=0. Reported receipts=1.
+actionable: child outcome needs parent report: child=child state=done (missing or unreadable parent binding .fm-secondmate-parent)
+
+Ready report saved while the parent channel was unavailable
+exit=0
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+Parent status has no delivered outcome.
+Pending receipts=1. Reported receipts=0.
+
+Retry after copy removal, with saved PR 1 on release and task metadata now pointing to PR 3
+exit=0
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+Parent status has no delivered outcome.
+Pending receipts=1. Reported receipts=0.
+
+Retry after restoring saved PR 1 to main
+exit=0
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+done [key=child-outcome-child-done-840c3ac4] [at=1796071124]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Pending receipts=0. Reported receipts=1.
+ok - legacy terminal ledgers withhold readiness on either parent route
+ok - the ledger budget caps stalled reads, and cadence and later ledger reports progress
+
+Parent outcome lines after stalled reads and recovery
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796071134]: inactive terminal child=0-dead fingerprint=a548225606669c96b7487d4bfdf6c69e
+done [key=child-outcome-z-ready-done-f4110fef] [at=1796071140]: child z-ready done: PR https://github.com/owner/repo/pull/3 checks green pr=https://github.com/owner/repo/pull/3 mode=no-mistakes yolo=off

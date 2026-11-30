@@ -1,0 +1,76 @@
+Firstmate candidate 72822c2ee6687d4be06db29be02002e400cf5afe
+
+
+Normal watcher scan (fm-inactive-reconcile.sh scan). Local parent binding, file-only Git fixture, synthetic GitHub CLI.
+
+both-match. Expected base main. Forge PR 1 base main. Forge PR 2 base main.
+Forge calls:
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+Parent line:
+done [key=child-outcome-child-both-match-done-3feea326] [at=1796069872]: child child-both-match done: PR https://github.com/owner/repo/pull/2 checks green pr=https://github.com/owner/repo/pull/1 mode=no-mistakes yolo=off
+
+recorded-retargeted. Expected base main. Forge PR 1 base release. Forge PR 2 base main.
+Forge calls:
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+Parent line:
+done [key=child-outcome-child-recorded-retargeted-done-8f49dd27] [at=1796069873]: child child-recorded-retargeted done: PR https://github.com/owner/repo/pull/2 checks green pr=https://github.com/owner/repo/pull/1 mode=no-mistakes yolo=off
+
+same-retargeted. Expected base main. Forge PR 1 base release. Forge PR 2 base main.
+Forge calls:
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+Parent line:
+rg: <fixture-root>/fm-inactive-reconcile.0JOibr/ledger-same-retargeted/main/state/mate.status: IO error for operation on <fixture-root>/fm-inactive-reconcile.0JOibr/ledger-same-retargeted/main/state/mate.status: No such file or directory (os error 2)
+<none>
+not ok - the wrong-base recorded PR was still emitted as the PR on a ready outcome
+
+Same case through fm-inactive-reconcile.sh report
+
+Wrong-base recorded PR attached to a proved ready outcome
+
+
+both-match. Expected base main. Forge PR 1 base main. Forge PR 2 base main.
+Forge calls:
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+Parent line:
+done [key=child-outcome-child-both-match-done-29f1bc74] [at=1796069333]: child child-both-match done: PR https://github.com/owner/repo/pull/2 checks green pr=https://github.com/owner/repo/pull/1 mode=no-mistakes yolo=off
+
+recorded-retargeted. Expected base main. Forge PR 1 base release. Forge PR 2 base main.
+Forge calls:
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+Parent line:
+done [key=child-outcome-child-recorded-retargeted-done-8740d9a6] [at=1796069333]: child child-recorded-retargeted done: PR https://github.com/owner/repo/pull/2 checks green pr=https://github.com/owner/repo/pull/1 mode=no-mistakes yolo=off
+
+same-retargeted. Expected base main. Forge PR 1 base release. Forge PR 2 base main.
+Forge calls:
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+Parent line:
+<none>
+not ok - the wrong-base recorded PR was still emitted as the PR on a ready outcome
+
+Scan budget, due cadence, and ledger recovery after stalled reads
+
+ok - legacy terminal ledgers withhold readiness on either parent route
+Scan with both reads stalled. Elapsed whole seconds = 3
+Forge calls observed:
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+Ledger-only poll with second read stalled. Elapsed whole seconds = 3
+Forge calls observed:
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+Recovery poll with both earlier reads returning immediately. Elapsed whole seconds = 1
+Forge calls observed:
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/3 --json baseRefName -q .baseRefName
+Parent channel:
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796069179]: inactive terminal child=0-dead fingerprint=7bac30eeb91dea54b417ea01669e4cf1
+done [key=child-outcome-z-ready-done-7bf8f480] [at=1796069183]: child z-ready done: PR https://github.com/owner/repo/pull/3 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Pending outcome records = 0
+ok - the ledger budget caps stalled reads, and cadence and later ledger reports progress
+actionable: inactive terminal outcome awaiting captain presentation: child=child state=done pr=https://example.test/owner/repo/pull/42
+ok - inactive run-step delivery trusts the single proved publication boundary
+ok - the remote route carries a child's ledger line once
+
+Parent transcript after interrupted reads and recovery
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796069179]: inactive terminal child=0-dead fingerprint=7bac30eeb91dea54b417ea01669e4cf1
+done [key=child-outcome-z-ready-done-7bf8f480] [at=1796069183]: child z-ready done: PR https://github.com/owner/repo/pull/3 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off

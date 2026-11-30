@@ -1,0 +1,41 @@
+Firstmate ae5f39720c6ada4a05b4936ef855e600565fc293
+Local product commands with synthetic forge and task inputs.
+Probe exit=1
+
+Mode direct
+scan returned after 4.294s monotonic, 5s on the test clock, test limit 5s
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796074166]: inactive terminal child=0-dead fingerprint=380c5971097d6ca6784b8eb2792722b5
+scan returned after 3.203s monotonic, 3s on the test clock, test limit 3s
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796074166]: inactive terminal child=0-dead fingerprint=380c5971097d6ca6784b8eb2792722b5
+not ok - the second poll never reached the stalled forge read
+
+Mode capture
+scan returned after 4.960s monotonic, 5s on the test clock, test limit 5s
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796074175]: inactive terminal child=0-dead fingerprint=bf9c988131754bbea76d2fb7c82e0b7f
+scan returned after 3.175s monotonic, 3s on the test clock, test limit 3s
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796074175]: inactive terminal child=0-dead fingerprint=bf9c988131754bbea76d2fb7c82e0b7f
+not ok - the healthy child was not delivered after the stalls ended
+
+Mode capture
+scan returned after 4.410s monotonic, 5s on the test clock, test limit 5s
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796074186]: inactive terminal child=0-dead fingerprint=f2bc7239ee86f1ccba49c5988baeff97
+scan returned after 3.069s monotonic, 3s on the test clock, test limit 3s
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796074186]: inactive terminal child=0-dead fingerprint=f2bc7239ee86f1ccba49c5988baeff97
+not ok - the healthy child was not delivered after the stalls ended
+
+Mode direct
+scan returned after 5.012s monotonic, 5s on the test clock, test limit 5s
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796074198]: inactive terminal child=0-dead fingerprint=788f550822f85f690d4a0fe0eb6323b5
+scan returned after 3.310s monotonic, 3s on the test clock, test limit 3s
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796074198]: inactive terminal child=0-dead fingerprint=788f550822f85f690d4a0fe0eb6323b5
+not ok - the second poll never reached the stalled forge read

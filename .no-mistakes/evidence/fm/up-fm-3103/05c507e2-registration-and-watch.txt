@@ -1,0 +1,101 @@
+Registration
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local Firstmate commands exercised with the fm-pr-check-security synthetic fixtures.
+
+github with matching destination proof. Exit 0. Poll yes.
+armed: state/task-a.check.sh
+github
+https://github.com/o/r/pull/1
+github.com
+o/r
+1
+
+github with mismatch destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base release
+
+github with absent destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base unavailable
+
+github with unreadable destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base unavailable
+
+github with legacy destination proof. Exit 1. Poll no.
+error: expected PR base is unavailable or inconsistent in task metadata. The supervising firstmate must recover the originally authorized destination from task-owned launch/brief evidence, never from the current PR or current default branch. Source bin/fm-wake-lib.sh and use fm_meta_lock_path with fm_lock_acquire_wait to hold the task metadata lock while recording exactly one valid expected_base=<branch> in state/<id>.meta, keeping any existing base_branch consistent. Release the lock with fm_lock_release, then rerun bin/fm-pr-check.sh <id> <PR-URL>.
+
+gitlab with matching destination proof. Exit 0. Poll yes.
+armed: state/task-a.check.sh
+gitlab
+https://gitlab.example/group/subgroup/project/-/merge_requests/7
+gitlab.example
+group/subgroup/project
+7
+
+gitlab with mismatch destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base release
+
+gitlab with absent destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base unavailable
+
+gitlab with unreadable destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base unavailable
+
+gitlab with legacy destination proof. Exit 1. Poll no.
+error: expected PR base is unavailable or inconsistent in task metadata. The supervising firstmate must recover the originally authorized destination from task-owned launch/brief evidence, never from the current PR or current default branch. Source bin/fm-wake-lib.sh and use fm_meta_lock_path with fm_lock_acquire_wait to hold the task metadata lock while recording exactly one valid expected_base=<branch> in state/<id>.meta, keeping any existing base_branch consistent. Release the lock with fm_lock_release, then rerun bin/fm-pr-check.sh <id> <PR-URL>.
+
+forgejo with matching destination proof. Exit 0. Poll yes.
+armed: state/task-a.check.sh
+forgejo
+https://forgejo.example/o/r/pulls/7
+forgejo.example
+o/r
+7
+
+forgejo with mismatch destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base release
+
+forgejo with absent destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base unavailable
+
+forgejo with unreadable destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base unavailable
+
+forgejo with legacy destination proof. Exit 1. Poll no.
+error: expected PR base is unavailable or inconsistent in task metadata. The supervising firstmate must recover the originally authorized destination from task-owned launch/brief evidence, never from the current PR or current default branch. Source bin/fm-wake-lib.sh and use fm_meta_lock_path with fm_lock_acquire_wait to hold the task metadata lock while recording exactly one valid expected_base=<branch> in state/<id>.meta, keeping any existing base_branch consistent. Release the lock with fm_lock_release, then rerun bin/fm-pr-check.sh <id> <PR-URL>.
+
+gerrit with matching destination proof. Exit 0. Poll yes.
+armed: state/task-a.check.sh
+gerrit
+https://gerrit.example/c/group/apps/console/+/4201
+gerrit.example
+group/apps/console
+4201
+
+gerrit with mismatch destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base release
+
+gerrit with absent destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base unavailable
+
+gerrit with unreadable destination proof. Exit 1. Poll no.
+error: expected PR base main, actual base unavailable
+
+gerrit with legacy destination proof. Exit 1. Poll no.
+error: expected PR base is unavailable or inconsistent in task metadata. The supervising firstmate must recover the originally authorized destination from task-owned launch/brief evidence, never from the current PR or current default branch. Source bin/fm-wake-lib.sh and use fm_meta_lock_path with fm_lock_acquire_wait to hold the task metadata lock while recording exactly one valid expected_base=<branch> in state/<id>.meta, keeping any existing base_branch consistent. Release the lock with fm_lock_release, then rerun bin/fm-pr-check.sh <id> <PR-URL>.
+
+Watcher restart
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local Firstmate commands exercised with the fm-pr-check-security synthetic fixtures.
+
+First restarted watcher with the synthetic PR merged into other.
+check: <fixture-root>/fm-pr-check-security.FT7Ahy/destination-retarget/home/state/task-a.check.sh: task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.
+1796076385	1	check	<fixture-root>/fm-pr-check-security.FT7Ahy/destination-retarget/home/state/task-a.check.sh	check: <fixture-root>/fm-pr-check-security.FT7Ahy/destination-retarget/home/state/task-a.check.sh: task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.
+Registered poll remains armed. Refusal receipt exists.
+
+Second restarted watcher during the same refusal.
+check: <fixture-root>/fm-pr-check-security.FT7Ahy/destination-retarget/home/state/z-stop.check.sh: stop-cycle
+No duplicate destination wake in the queue.
+
+Armed poll with the destination restored to main. Output <merged>
+ok - destination proof fails closed through readiness, polling, restart, and legacy task records

@@ -1,0 +1,57 @@
+Launch
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local Firstmate commands exercised with the fm-spawn-pool-base-freshen synthetic fixtures.
+
+upstream exit=0
+warning: <fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/base-upstream/home/data/pool-base-upstream/launch-brief.md records no ship branch; defaulting to legacy branch fm/pool-base-upstream
+warning: <fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/base-upstream/home/data/pool-base-upstream/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+spawned pool-base-upstream harness=codex kind=ship mode=no-mistakes yolo=off window=firstmate:fm-pool-base-upstream worktree=<fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/base-upstream/pool
+origin/master
+expected_base=main
+Expected PR base: main
+
+publishing exit=0
+warning: <fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/base-publishing/home/data/pool-base-publishing/launch-brief.md records no ship branch; defaulting to legacy branch fm/pool-base-publishing
+warning: <fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/base-publishing/home/data/pool-base-publishing/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+spawned pool-base-publishing harness=codex kind=ship mode=no-mistakes yolo=off window=firstmate:fm-pool-base-publishing worktree=<fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/base-publishing/pool
+origin/master
+expected_base=integration
+Expected PR base: integration
+ok - spawn pins the publication remote default when the fork uses another branch
+
+Named ship exit=0
+warn: no registry at <fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/named-base-ship/home/data/projects.md; defaulting project to no-mistakes off
+warning: <fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/named-base-ship/home/data/pool-named-base-ship-r1/launch-brief.md records no ship branch; defaulting to legacy branch fm/pool-named-base-ship-r1
+warning: <fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/named-base-ship/home/data/pool-named-base-ship-r1/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode direct-PR - confirm its definition of done matches
+notice: pool-named-base-ship-r1 ships mode=direct-PR while the standing posture for project is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+spawned pool-named-base-ship-r1 harness=codex kind=ship mode=direct-PR yolo=off window=firstmate:fm-pool-named-base-ship-r1 worktree=<fixture-root>/fm-spawn-pool-base-freshen.2LPHCI/named-base-ship/pool
+base_branch=feature/hub
+expected_base=feature/hub
+Expected PR base: feature/hub
+ok - --base-branch picks the copy's starting point and is recorded; a missing or local-only base refuses
+
+Relaunch
+
+Revision 05c507e2aee06343cd3e50b2d7a3a0ca8e7abfc1
+Local Firstmate commands exercised with the fm-control-relaunch synthetic fixtures.
+
+drift exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+
+duplicate exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+
+empty exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+ok - relaunch preserves and refuses conflicting, duplicate, and empty expected destinations
+
+Relaunch exit=0
+warning: <fixture-root>/fm-control-relaunch.3H96fg/keeps-pr-30736/home/data/rl44/launch-brief.md records no ship branch; defaulting to legacy branch fm/rl44
+warning: <fixture-root>/fm-control-relaunch.3H96fg/keeps-pr-30736/home/data/rl44/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+relaunched rl44 harness=codex from=codex model=default effort=default backend=tmux endpoint=fmses:fm-rl44 worktree=<fixture-root>/fm-control-relaunch.3H96fg/keeps-pr-30736/wt
+expected_base=main
+pr=https://github.com/example/repo/pull/7
+Expected PR base: main
+Armed poll from before relaunch. Output <merged>
+ok - fm-control relaunch: a recorded PR stays valid to the armed merge poll

@@ -1,0 +1,83 @@
+Firstmate candidate 72822c2ee6687d4be06db29be02002e400cf5afe
+
+
+Registration, restarted watcher, and registered polls with synthetic forge CLI responses
+
+ok - Forgejo poll reads one pull request by number through tea api and wakes only on merged true
+
+Observed watcher wake after restart
+1796069259	1	check	<fixture-root>/fm-pr-check-security.odv6O9/destination-retarget/home/state/task-a.check.sh	check: <fixture-root>/fm-pr-check-security.odv6O9/destination-retarget/home/state/task-a.check.sh: task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.
+ok - destination proof fails closed through readiness, polling, restart, and legacy task records
+
+Fresh watcher restart with the armed GitHub PR retargeted to other
+check: <fixture-root>/fm-pr-check-security.odv6O9/destination-retarget/home/state/task-a.check.sh: task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.
+
+Retarget-notice behavior verified by existing restart test above.
+
+Registration and poll matrix. Synthetic forge CLI responses, real Firstmate commands.
+
+github
+  mismatch   fm-pr-check exit=1
+error: expected PR base release/integration, actual base main
+  absent     fm-pr-check exit=1
+error: expected PR base release/integration, actual base unavailable
+  unreadable fm-pr-check exit=1
+error: expected PR base release/integration, actual base unavailable
+  matching   fm-pr-check exit=0
+armed: state/task-a.check.sh
+expected_base=release/integration
+pr=https://github.com/o/r/pull/1
+  mismatch   registered poll exit=0 stdout=task\ task-a\ merge/readiness\ refused:\ expected\ base\ release/integration\,\ actual\ base\ main.\ Follow\ bin/fm-pr-check.sh\ recovery\ steps.
+  absent     registered poll exit=0 stdout=''
+  unreadable registered poll exit=0 stdout=''
+  matching   registered poll exit=0 stdout=merged
+
+gitlab
+  mismatch   fm-pr-check exit=1
+error: expected PR base release/integration, actual base main
+  absent     fm-pr-check exit=1
+error: expected PR base release/integration, actual base unavailable
+  unreadable fm-pr-check exit=1
+error: expected PR base release/integration, actual base unavailable
+  matching   fm-pr-check exit=0
+armed: state/task-a.check.sh
+expected_base=release/integration
+pr=https://gitlab.com/g/p/-/merge_requests/1
+  mismatch   registered poll exit=0 stdout=task\ task-a\ merge/readiness\ refused:\ expected\ base\ release/integration\,\ actual\ base\ main.\ Follow\ bin/fm-pr-check.sh\ recovery\ steps.
+  absent     registered poll exit=0 stdout=''
+  unreadable registered poll exit=0 stdout=''
+  matching   registered poll exit=0 stdout=merged
+
+forgejo
+  mismatch   fm-pr-check exit=1
+error: expected PR base release/integration, actual base main
+  absent     fm-pr-check exit=1
+error: expected PR base release/integration, actual base unavailable
+  unreadable fm-pr-check exit=1
+error: expected PR base release/integration, actual base unavailable
+  matching   fm-pr-check exit=0
+armed: state/task-a.check.sh
+expected_base=release/integration
+pr=https://forgejo.example/o/r/pulls/7
+  mismatch   registered poll exit=0 stdout=task\ task-a\ merge/readiness\ refused:\ expected\ base\ release/integration\,\ actual\ base\ main.\ Follow\ bin/fm-pr-check.sh\ recovery\ steps.
+  absent     registered poll exit=0 stdout=''
+  unreadable registered poll exit=0 stdout=''
+  matching   registered poll exit=0 stdout=merged
+
+gerrit
+  mismatch   fm-pr-check exit=1
+error: expected PR base release/integration, actual base main
+  absent     fm-pr-check exit=1
+error: expected PR base release/integration, actual base unavailable
+  unreadable fm-pr-check exit=1
+error: expected PR base release/integration, actual base unavailable
+  matching   fm-pr-check exit=0
+armed: state/task-a.check.sh
+expected_base=release/integration
+pr=https://gerrit.example/c/group/apps/console/+/4201
+  mismatch   registered poll exit=0 stdout=task\ task-a\ merge/readiness\ refused:\ expected\ base\ release/integration\,\ actual\ base\ main.\ Follow\ bin/fm-pr-check.sh\ recovery\ steps.
+  absent     registered poll exit=0 stdout=''
+  unreadable registered poll exit=0 stdout=''
+  matching   registered poll exit=0 stdout=merged
+  Gerrit merge command exit=2
+error: firstmate does not submit a Gerrit change: submitting requires an attributed human approval it must not manufacture, so a human submits the change on the server

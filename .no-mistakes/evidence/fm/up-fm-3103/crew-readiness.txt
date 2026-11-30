@@ -1,0 +1,80 @@
+Firstmate candidate 72822c2ee6687d4be06db29be02002e400cf5afe
+
+
+Firstmate current-state CLI with synthetic forge and pipeline records
+
+passed/matching
+state: done · source: run-step · run passed: PR open · pr=https://github.com/o/r/pull/1
+passed/mismatch
+state: blocked · source: run-step · error: expected PR base release/integration, actual base main
+passed/absent
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+passed/unreadable
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+checks-passed/matching
+state: done · source: run-step · checks green: PR ready for review · pr=https://github.com/o/r/pull/1
+checks-passed/mismatch
+state: blocked · source: run-step · error: expected PR base release/integration, actual base main
+checks-passed/absent
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+checks-passed/unreadable
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+held-green/matching
+state: done · source: run-step · checks green: PR held for merge (ci monitor ended): https://github.com/o/r/pull/203 · pr=https://github.com/o/r/pull/203
+held-green/mismatch
+state: blocked · source: run-step · error: expected PR base release/integration, actual base main
+held-green/absent
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+held-green/unreadable
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+merged/matching
+state: done · source: run-step · run passed: PR merged · pr=https://github.com/o/r/pull/1
+merged/mismatch
+state: blocked · source: run-step · error: expected PR base release/integration, actual base main
+merged/absent
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+merged/unreadable
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+monitor/matching
+state: done · source: run-step · checks green: PR ready for review (still monitoring for merge/close): https://github.com/o/r/pull/2 · pr=https://github.com/o/r/pull/2
+monitor/mismatch
+state: blocked · source: run-step · error: expected PR base release/integration, actual base main
+monitor/absent
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+monitor/unreadable
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+status-log/matching
+state: done · source: status-log · PR https://github.com/o/r/pull/1 checks green · run still monitoring PR
+status-log/mismatch
+state: blocked · source: status-log · error: expected PR base release/integration, actual base main
+status-log/absent
+state: blocked · source: status-log · error: expected PR base release/integration, actual base unavailable
+status-log/unreadable
+state: blocked · source: status-log · error: expected PR base release/integration, actual base unavailable
+gitlab/matching
+state: done · source: run-step · run passed: PR merged · pr=https://gitlab.com/group/repo/-/merge_requests/1
+gitlab/mismatch
+state: blocked · source: run-step · error: expected PR base release/integration, actual base main
+gitlab/absent
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+gitlab/unreadable
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+forgejo/matching
+state: done · source: run-step · run passed: PR merged · pr=https://git.example.org/owner/repo/pulls/1
+forgejo/mismatch
+state: blocked · source: run-step · error: expected PR base release/integration, actual base main
+forgejo/absent
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+forgejo/unreadable
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+gerrit/matching
+state: done · source: run-step · run passed: PR merged · pr=https://review.example.com/c/project/+/1
+gerrit/mismatch
+state: blocked · source: run-step · error: expected PR base release/integration, actual base main
+gerrit/absent
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+gerrit/unreadable
+state: blocked · source: run-step · error: expected PR base release/integration, actual base unavailable
+ok - every run-step and status-log ready/merged source requires its own live destination proof
+ok - terminal passed run uses matching retirement receipt without forge
+ok - moved remote branch without the named head is current-state blocked

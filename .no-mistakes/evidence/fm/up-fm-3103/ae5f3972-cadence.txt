@@ -1,0 +1,19 @@
+Firstmate ae5f39720c6ada4a05b4936ef855e600565fc293
+Local product commands with synthetic forge and task inputs.
+Probe exit=0
+
+Stalled forge reads plus due cadence in 5 seconds (ledger budget 2 seconds)
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796073947]: inactive terminal child=0-dead fingerprint=665bc385854b0152558c330e29d9f4ed
+
+Stalled forge reads on ledger-only scan in 2 seconds (ledger budget 2 seconds)
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796073947]: inactive terminal child=0-dead fingerprint=665bc385854b0152558c330e29d9f4ed
+
+Parent status after the stalled reads recovered
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796073947]: inactive terminal child=0-dead fingerprint=665bc385854b0152558c330e29d9f4ed
+done [key=child-outcome-z-ready-done-c66fb418] [at=1796073953]: child z-ready done: PR https://github.com/owner/repo/pull/3 checks green pr=https://github.com/owner/repo/pull/3 mode=no-mistakes yolo=off
+ok - the ledger budget caps stalled reads, and cadence and later ledger reports progress
+actionable: inactive terminal outcome awaiting captain presentation: child=b state=done
+ok - stalled liveness reads are bounded without starving later children

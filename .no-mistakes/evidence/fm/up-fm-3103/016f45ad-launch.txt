@@ -1,0 +1,48 @@
+Firstmate runtime revision 016f45add10bed392b2f8718aad59c49b77bd265
+Fixture temp paths are shown as <fixture-root>.
+
+Spawn from disposable Git remotes with synthetic worker endpoint
+Probe exit 0
+
+# observed spawn: spawned pool-current-base-r1 harness=codex kind=ship mode=no-mistakes yolo=off window=firstmate:fm-pool-current-base-r1 worktree=<fixture-root>/fm-spawn-pool-base-freshen.8McioD/current-base/pool
+# observed base: HEAD=0e8a9d5ed7c7a26fb1abea2c39903a5a166affce origin/main=0e8a9d5ed7c7a26fb1abea2c39903a5a166affce advanced-main=must survive a newly spawned branch
+ok - a stale pooled worktree refreshes to current origin/main before a crew branch is created
+ok - a stale pooled worktree resolves and refreshes a non-main default branch
+ok - spawn pins the publication remote default when the fork uses another branch
+ok - --base-branch picks the copy's starting point and is recorded; a missing or local-only base refuses
+
+Task pool-base-upstream
+Checkout default origin/master
+expected_base=main
+Expected PR base: main
+
+Task pool-base-publishing
+Checkout default origin/master
+expected_base=integration
+Expected PR base: integration
+
+Task pool-named-base-ship-r1
+Checkout default origin/main
+base_branch=feature/hub
+expected_base=feature/hub
+Expected PR base: feature/hub
+
+Relaunch a synthetic Codex lane and run its armed poll
+Probe exit 0
+
+drift metadata exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+duplicate metadata exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+empty metadata exit=1
+error: recorded expected PR base is unavailable or inconsistent; refusing relaunch
+ok - relaunch preserves and refuses conflicting, duplicate, and empty expected destinations
+Relaunch exit=0
+warning: <fixture-root>/fm-control-relaunch.tGYVx2/keeps-pr-12547/home/data/rl44/launch-brief.md records no ship branch; defaulting to legacy branch fm/rl44
+warning: <fixture-root>/fm-control-relaunch.tGYVx2/keeps-pr-12547/home/data/rl44/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+relaunched rl44 harness=codex from=codex model=default effort=default backend=tmux endpoint=fmses:fm-rl44 worktree=<fixture-root>/fm-control-relaunch.tGYVx2/keeps-pr-12547/wt
+harness=codex
+expected_base=main
+pr=https://github.com/example/repo/pull/7
+Armed poll output: merged
+ok - fm-control relaunch: a recorded PR stays valid to the armed merge poll

@@ -1,0 +1,32 @@
+Firstmate ae5f39720c6ada4a05b4936ef855e600565fc293
+Local product commands with synthetic forge and task inputs.
+Probe exit=0
+
+pool-base-upstream exit=0
+warning: /private<fixture-root>/base-upstream/home/data/pool-base-upstream/launch-brief.md records no ship branch; defaulting to legacy branch fm/pool-base-upstream
+warning: /private<fixture-root>/base-upstream/home/data/pool-base-upstream/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+spawned pool-base-upstream harness=codex kind=ship mode=no-mistakes yolo=off window=firstmate:fm-pool-base-upstream worktree=/private<fixture-root>/base-upstream/pool
+fork default=origin/master
+expected_base=main
+Expected PR base: main
+
+pool-base-publishing exit=0
+warning: /private<fixture-root>/base-publishing/home/data/pool-base-publishing/launch-brief.md records no ship branch; defaulting to legacy branch fm/pool-base-publishing
+warning: /private<fixture-root>/base-publishing/home/data/pool-base-publishing/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+spawned pool-base-publishing harness=codex kind=ship mode=no-mistakes yolo=off window=firstmate:fm-pool-base-publishing worktree=/private<fixture-root>/base-publishing/pool
+fork default=origin/master
+expected_base=integration
+Expected PR base: integration
+ok - spawn pins the publication remote default when the fork uses another branch
+
+pool-named-base-ship-r1 exit=0
+warn: no registry at /private<fixture-root>/named-base-ship/home/data/projects.md; defaulting project to no-mistakes off
+warning: /private<fixture-root>/named-base-ship/home/data/pool-named-base-ship-r1/launch-brief.md records no ship branch; defaulting to legacy branch fm/pool-named-base-ship-r1
+warning: /private<fixture-root>/named-base-ship/home/data/pool-named-base-ship-r1/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode direct-PR - confirm its definition of done matches
+notice: pool-named-base-ship-r1 ships mode=direct-PR while the standing posture for project is no-mistakes - less rigor than the captain's standing posture; proceed only on a current explicit captain instruction or an intake judgment you can state
+spawned pool-named-base-ship-r1 harness=codex kind=ship mode=direct-PR yolo=off window=firstmate:fm-pool-named-base-ship-r1 worktree=/private<fixture-root>/named-base-ship/pool
+fork default=origin/main
+base_branch=feature/hub
+expected_base=feature/hub
+Expected PR base: feature/hub
+ok - --base-branch picks the copy's starting point and is recorded; a missing or local-only base refuses
