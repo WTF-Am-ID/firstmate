@@ -1,0 +1,34 @@
+Unchanged canonical fixture on stock macOS Bash produced invalid Forgejo status JSON. A GNU paste retry also failed. The focused rerun serializes identical fixture data with jq.
+CASE test_destination_refuses_forge_merge_calls
+ok - wrong, missing, and retargeted destinations cannot reach a forge merge call
+CASE test_expected_head_matching_reaches_each_forge
+ok - fm-pr-merge sends a matching --expected-head to each forge
+CASE test_expected_head_mismatch_refuses_before_merge
+ok - fm-pr-merge refuses before any merge write when the live head differs from --expected-head
+CASE test_expected_head_push_after_verify_is_refused_by_the_forge
+ok - fm-pr-merge binds the forge write to the supplied head after that head moves
+CASE test_expected_head_later_preflight_does_not_adopt_a_new_head
+ok - fm-pr-merge does not replace --expected-head when a later preflight reads a new head
+CASE test_expected_head_keeps_existing_refusals
+ok - fm-pr-merge keeps draft, hold, review, check, authority, and identity refusals when --expected-head matches
+
+fm-pr-merge.sh synthetic case base-github-other
+error: expected PR base main, actual base other
+Merge calls recorded by gh: 0
+
+fm-pr-merge.sh synthetic case base-gitlab-other
+error: expected PR base main, actual base other
+Merge calls recorded by gh: 0
+
+fm-pr-merge.sh synthetic case base-forgejo-other
+error: expected PR base main, actual base other
+Merge calls recorded by gh: 0
+
+fm-pr-merge.sh synthetic case destination-retarget-after-readiness
+error: expected PR base main, actual base other
+Merge calls recorded by gh: 0
+
+Matching destinations and heads reached each synthetic merge endpoint with its head guard
+pr merge 201 --repo example/repo --match-head-commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --squash
+GITLAB_HOST=gitlab.example mr merge 7 -R https://gitlab.example/group/subgroup/project --sha aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --yes
+api --login fm-fixture --repo fixture/fixture-repo -X POST /repos/{owner}/{repo}/pulls/9/merge -f Do=merge -f head_commit_id=cccccccccccccccccccccccccccccccccccccccc

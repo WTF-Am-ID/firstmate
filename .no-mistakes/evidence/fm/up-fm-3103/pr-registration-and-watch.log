@@ -1,0 +1,60 @@
+CASE test_legacy_notice_retries_failed_delivery queue-failure
+grep: /private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-pr-check-security.BgyTmS/legacy-notice-queue-failure/home/state/.wake-queue: No such file or directory
+ok - queue-failure leaves recovery pending until one successful queue write
+CASE test_legacy_notice_retries_failed_delivery interrupted
+grep: /private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-pr-check-security.BgyTmS/legacy-notice-interrupted/home/state/.wake-queue: No such file or directory
+ok - interrupted leaves recovery pending until one successful queue write
+CASE test_legacy_poll_notices_once_until_rearmed
+ok - legacy polls wake once without merge proof and reset their notice on re-arm
+CASE test_expected_destination_refuses_registration
+ok - registration refuses a PR on the wrong destination
+CASE test_expected_destination_fail_closed_and_retarget
+ok - destination proof fails closed through readiness, polling, restart, and legacy task records
+CASE test_gitlab_merge_watch
+ok - GitLab merge requests are followed on any instance and never wake falsely
+CASE test_degraded_baseline_rechecks_destination_before_registration
+ok - a later missing or retargeted baseline destination refuses registration while matching unknown checks still arm
+CASE test_forgejo_merge_watch
+ok - Forgejo poll reads one pull request by number through tea api and wakes only on merged true
+CASE test_gerrit_merge_watch
+ok - the Gerrit watch wakes only on an explicit merged status and never on submittability
+CASE test_gerrit_arming_records_no_patch_set_revision
+ok - Gerrit arming records no patch set revision and the merge path refuses to submit
+CASE test_unpushed_named_head_refuses_registration
+ok - fm-pr-check refuses to register a PR whose named head is only in the worker copy
+CASE test_direct_pr_unpushed_commit_refuses_registration
+ok - fm-pr-check refuses a direct-PR registration while a later commit is only in the copy
+CASE test_registered_poll_survives_template_update_and_relaunch
+ok - registered generations survive template updates and relaunch metadata without executing sidecar code or trusting forged bytes
+
+fm-pr-check.sh task-a https://github.com/o/r/pull/1 with synthetic base main
+error: expected PR base release/integration, actual base main
+exit=1
+No poll armed
+
+fm-pr-check.sh task-a https://github.com/o/r/pull/1 with synthetic base absent
+error: expected PR base release/integration, actual base unavailable
+exit=1
+No poll armed
+
+fm-pr-check.sh task-a https://github.com/o/r/pull/1 with synthetic base unreadable
+error: expected PR base release/integration, actual base unavailable
+exit=1
+No poll armed
+
+fm-pr-check.sh task-a https://github.com/o/r/pull/1 with synthetic base release/integration
+armed: state/task-a.check.sh
+exit=0
+Persisted poll identity
+github
+https://github.com/o/r/pull/1
+github.com
+o/r
+1
+
+Fresh watcher after retarget, then repeated poll
+check: /private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-pr-check-security.BgyTmS/destination-retarget/home/state/task-a.check.sh: task task-a merge/readiness refused: expected base main, actual base other. Follow bin/fm-pr-check.sh recovery steps.
+check: /private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-pr-check-security.BgyTmS/destination-retarget/home/state/z-stop.check.sh: stop-cycle
+
+Previously registered poll under current watcher
+check: /private/var/folders/gn/m0fr4_4962q75gpmcl14_z0w0000gn/T/fm-pr-check-security.BgyTmS/registered-poll-combined/home/state/task-a.check.sh: merged

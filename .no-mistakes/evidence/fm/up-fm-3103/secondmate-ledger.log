@@ -1,0 +1,59 @@
+CASE test_pending_ledger_done_rechecks_note_without_attachment
+ok - scan and report recheck a pending ready note without a PR attachment
+CASE test_ledger_requires_destination_of_parent_pr
+ok - scan and report require the destination of the PR attached to the parent outcome
+CASE test_legacy_ledger_withholds_readiness_without_destination
+ok - legacy terminal ledgers withhold readiness on either parent route
+CASE test_stalled_base_reads_respect_ledger_budget
+ok - the ledger budget caps stalled reads, and cadence and later ledger reports progress
+CASE test_pending_ledger_done_is_delivered_after_worktree_removal
+actionable: child outcome needs parent report: child=child state=done (missing or unreadable parent binding .fm-secondmate-parent)
+ok - report rechecks the saved PR and can deliver it after the worktree was removed
+CASE test_run_step_destination_has_one_publication_boundary
+actionable: inactive terminal outcome awaiting captain presentation: child=child state=done pr=https://example.test/owner/repo/pull/42
+ok - inactive run-step delivery trusts the single proved publication boundary
+
+pending-note-retry parent status
+done [key=child-outcome-child-done-44f3e080] [at=1796081138]: child child done: PR https://gitlab.example/group/sub/project/-/merge_requests/9 checks green mode=no-mistakes yolo=off
+Forge destination reads (synthetic boundary)
+glab mr view 9 -R https://gitlab.example/group/sub/project -F json
+glab mr view 9 -R https://gitlab.example/group/sub/project -F json
+glab mr view 9 -R https://gitlab.example/group/sub/project -F json
+glab mr view 9 -R https://gitlab.example/group/sub/project -F json
+
+pending-retry parent status
+done [key=child-outcome-child-done-4a75f8a0] [at=1796081150]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Forge destination reads (synthetic boundary)
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+
+ledger-parent-pr-scan parent status
+done [key=child-outcome-child-done-04e8d8b6] [at=1796081139]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Forge destination reads (synthetic boundary)
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+
+ledger-parent-pr-report parent status
+done [key=child-outcome-child-done-518a3657] [at=1796081140]: child child done: PR https://example.test/owner/repo/pull/2 checks green pr=https://example.test/owner/repo/pull/1 mode=no-mistakes yolo=off
+Forge destination reads (synthetic boundary)
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/2 --json baseRefName -q .baseRefName
+gh pr view https://example.test/owner/repo/pull/1 --json baseRefName -q .baseRefName
+
+several-stalled-bases parent status
+failed [key=inactive-outcome-mate-0-dead-failed] [at=1796081145]: inactive terminal child=0-dead fingerprint=22f825f646c50b971549b3cf204f7c63
+done [key=child-outcome-z-ready-done-6359756a] [at=1796081149]: child z-ready done: PR https://github.com/owner/repo/pull/3 checks green pr=https://github.com/owner/repo/pull/3 mode=no-mistakes yolo=off
+Forge destination reads (synthetic boundary)
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/1 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/2 --json baseRefName -q .baseRefName
+pr view https://github.com/owner/repo/pull/3 --json baseRefName -q .baseRefName
