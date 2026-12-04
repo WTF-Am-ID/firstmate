@@ -1,0 +1,40 @@
+Protected CI-box product proof completed before the no-mistakes Test phase.
+The Test phase checked this receipt and archive. It did not execute the product.
+
+remote=github.com/kunchenguid/firstmate
+commit=7fe94d020e46600ef46756802cdde2fd661e0fd5
+proof_id=6f3024dc391f45a1b0a1d53f176e57df
+time=2026-12-04T01:01:48.866437+00:00
+proof_exit=0
+runner_sha256=df8991e9ba0eb907c24f6828a428cc4aea6ccddfdae4344b15fac1ed52842ff8
+tarball_sha256=97cde47387f3aea8b3cb25fc80d505771372d43827228af4d6776f70836fed02
+guest_sha256=b060df1b00567ac23a4c9843ef088d597061ad8755eb72ba6ea244d77af4043b
+console_sha256=912ee7a8613ce1e73babb36f438c735a8df8f951ba25a52693262b36e97d1f41
+
+The source archive commit, tracked paths, Git blob IDs and file modes match the candidate checkout.
+The source archive, guest script and complete console match the receipt SHA-256 digests.
+The focused test ran the real polling CLI against disposable ownership records, a synthetic forge and a controlled clock.
+
+Selected lines from the protected console, with original line numbers
+18: === guest PRETTY_NAME="Ubuntu 24.04.5 LTS"
+22: === running as ubuntu uid=1000 gid=1000 home=~
+25: === PROOF_EXIT 0
+31: CANDIDATE=7fe94d020e46600ef46756802cdde2fd661e0fd5
+51: FOCUSED_COMMAND=bash bin/fm-test-run.sh tests/fm-contributions.test.sh
+53: ok - five due URLs rotate within ceil(5/2) sweeps, oldest first with URL ties and one attempt per URL
+54: ok - scheduler attempts move failed heads behind the tail without changing observation freshness
+55: ok - a rejected sole owner is not read and five eligible URLs rotate in three two-read sweeps
+56: ok - a newly created owner keeps its observation while a later refused URL updates only scheduler state
+57: ok - unsafe scheduler state is refused before forge reads or writes
+115: ok - a URL owned by two tasks is observed once and every owner receives the result
+116: ok - a merged or closed contribution settles once, is not re-read, and never wakes again
+117: ok - a late owner inherits a terminal observation without a forge read or wake
+124: ok - a later URL waits when fewer than fifteen seconds remain for its observation
+126: ok - a read killed at the five-second bound is budget refusal and stays silent
+127: ok - rotation preserves timed-out records and refreshes every slow PR on successive cycles
+128: ok - the effective budget is cut down to the watcher per-check bound with margin
+129: ok - generated checks enforce configured and inherited budgets at runtime
+143: FM_TEST_END 2026-12-04T01:01:45Z tests/fm-contributions.test.sh exit=0 duration_ms=243742 gate_skip=false
+144: FM_TEST_SUMMARY total=1 failed=0 skipped_gate=0 duration_ms=243778
+148: FOCUSED_PROOF_PASS candidate=7fe94d020e46600ef46756802cdde2fd661e0fd5
+152: === deleted ls-box-proof-6f3024dc391f45a1b0a1d53f176e57df
